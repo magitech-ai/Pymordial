@@ -2,6 +2,8 @@ import functools
 import logging
 import queue
 import sys
+from collections.abc import Callable
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +18,7 @@ def validate_and_convert_int(value: int | str, param_name: str) -> int:
     return value
 
 
-def log_property_setter(func):
+def log_property_setter(func: Callable[..., Any]) -> Callable[..., Any]:
     """Decorator to log property setter operations with dynamic logger selection.
 
     Priority:

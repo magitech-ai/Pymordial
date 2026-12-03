@@ -42,7 +42,7 @@ class PymordialEmulatorDevice(ABC):
         )
 
     @abstractmethod
-    def open(self):
+    def open(self) -> bool:
         """Opens the emulator software.
 
         Returns:
@@ -51,7 +51,7 @@ class PymordialEmulatorDevice(ABC):
         pass
 
     @abstractmethod
-    def wait_for_load(self):
+    def wait_for_load(self) -> bool:
         """Waits for the emulator to reach a ready state.
 
         Returns:
@@ -60,7 +60,7 @@ class PymordialEmulatorDevice(ABC):
         pass
 
     @abstractmethod
-    def is_ready(self):
+    def is_ready(self) -> bool:
         """Checks if the emulator is currently ready to accept commands.
 
         Returns:
@@ -69,7 +69,7 @@ class PymordialEmulatorDevice(ABC):
         pass
 
     @abstractmethod
-    def close(self):
+    def close(self) -> bool:
         """Closes or terminates the emulator software.
 
         Returns:

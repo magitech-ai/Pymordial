@@ -26,7 +26,7 @@
 
 Pymordial is a platform-agnostic automation framework that provides a standardized interface for controlling applications on any device. It defines the core contracts (`Controller`, `App`, `Device`) that allow you to build robust, state-aware automation tools for Android, iOS, Windows, or Web.
 
-> **Note:** This is the core framework. For Android/BlueStacks implementation, see [pymordialblue](https://github.com/IAmNo1Special/pymordialblue) (Coming Soon).
+> **Note:** This is the core framework. For Android/BlueStacks implementation, see [pymordialblue](https://github.com/magitech-ai/PymordialBlue).
 
 ---
 
@@ -93,9 +93,9 @@ from pymordial.ui.image import PymordialImage
 
 # Create an app with screens and elements
 main_menu = PymordialScreen(name="main_menu")
-main_menu.add_element(PymordialImage(label="play_button", source_path="assets/play.png"))
+main_menu.add_element(PymordialImage(label="play_button", filepath="assets/play.png", confidence=0.8))
 
-game = PymordialApp(app_name="SuperGame")
+game = PymordialApp(app_name="SuperGame", package_name="com.game")
 game.add_screen(main_menu)
 ```
 
@@ -121,19 +121,35 @@ if controller.is_element_visible(play_button):
 
 ## ⚙️ Configuration
 
-The core library uses a strictly typed, minimal configuration:
+Pymordial ships package defaults in `src/pymordial/configs.yaml` and loads them via `get_config()`. To customize, create a `pymordial_config.yaml` at your project root — it is deep-merged over the package defaults, so you only need to override the keys you care about.
+
+The full schema:
 
 ```yaml
-# pymordial_config.yaml
+# pymordial_config.yaml (all keys optional; shown with package defaults)
 app:
-  action_timeout: 60
-  action_wait_time: 10
+  action_timeout: 60        # seconds an app launch/close may take
+  action_wait_time: 10      # seconds to wait after launch before checks
+  ready_check_max_tries: 3  # retries when polling the ready element
+  close_wait_time: 1        # seconds to wait after close
 
 element:
-  default_confidence: 0.7
+  default_confidence: 0.7   # default template-match confidence
+  pixel_size: [1, 1]        # default capture size for pixel elements
 
 controller:
-  default_click_times: 1
+  default_click_times: 1    # clicks per click_element call
+  default_max_tries: 2      # retries when finding/clicking elements
+  click_coord_times: 1      # clicks per click_coord call
+```
+
+Read the merged configuration programmatically:
+
+```python
+from pymordial.utils.config import get_config
+
+cfg = get_config()  # PymordialConfig is a TypedDict
+print(cfg["app"]["action_timeout"])  # 60
 ```
 
 ---
@@ -142,7 +158,7 @@ controller:
 
 1.  Fork the repository.
 2.  Create a feature branch.
-3.  Commit your changes (please follow PEP 8).
+3.  Format your changes (`uv run black src/ tests/` and `uv run isort src/ tests/`).
 4.  Submit a Pull Request.
 
 ## 📄 License
