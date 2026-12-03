@@ -23,6 +23,7 @@ def _user_config_path() -> Path:
     """
     return Path.cwd() / "pymordial_config.yaml"
 
+
 _CONFIG = None
 
 
