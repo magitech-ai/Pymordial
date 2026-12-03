@@ -13,7 +13,6 @@ class PymordialVisionDevice(ABC):
     """
 
     @abstractmethod
-    @abstractmethod
     def scale_img_to_screen(self) -> Any:
         """Scales the reference image to match the current screen resolution.
 

@@ -1,7 +1,7 @@
 """Pymordial top-level package.
 
 This package exposes the main controller, app, and element classes for
-automating BlueStacks interactions.
+building platform-agnostic automation tools.
 """
 
 from pymordial.core.app import PymordialApp
@@ -14,16 +14,20 @@ from pymordial.ui.image import PymordialImage
 from pymordial.ui.pixel import PymordialPixel
 from pymordial.ui.text import PymordialText
 from pymordial.utils.exceptions import (
+    ElementNotFoundError,
     PymordialAppError,
     PymordialConnectionError,
     PymordialEmulatorError,
     PymordialError,
     PymordialStateError,
     PymordialTimeoutError,
+    ScreenNotFoundError,
 )
 
 __all__ = [
     "AppState",
+    "ElementNotFoundError",
+    "EmulatorState",
     "PymordialApp",
     "PymordialAppError",
     "PymordialConnectionError",
@@ -37,8 +41,8 @@ __all__ = [
     "PymordialStateError",
     "PymordialText",
     "PymordialTimeoutError",
-    "EmulatorState",
+    "ScreenNotFoundError",
     "StateMachine",
 ]
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
