@@ -10,13 +10,18 @@ from typing import TypedDict
 import yaml
 
 # Paths
-_PROJECT_ROOT = Path(__file__).resolve().parents[3]
 _PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 # Package defaults (tracked in git)
 _DEFAULT_CONFIG_PATH = _PACKAGE_ROOT / "configs.yaml"
 
-# User overrides (gitignored, optional)
-_USER_CONFIG_PATH = _PROJECT_ROOT / "pymordial_config.yaml"
+
+def _user_config_path() -> Path:
+    """Resolves the optional user override file against the working directory.
+
+    Resolved at load time (not import time) so that wheel installs discover
+    the caller's project root instead of ``site-packages``.
+    """
+    return Path.cwd() / "pymordial_config.yaml"
 
 _CONFIG = None
 
@@ -112,8 +117,9 @@ def _load_config() -> PymordialConfig:
         config = yaml.safe_load(f) or {}
 
     # Merge user overrides if present
-    if _USER_CONFIG_PATH.exists():
-        with open(_USER_CONFIG_PATH, "r", encoding="utf-8") as f:
+    user_config_path = _user_config_path()
+    if user_config_path.exists():
+        with open(user_config_path, "r", encoding="utf-8") as f:
             user_config = yaml.safe_load(f) or {}
             _deep_merge(config, user_config)
 
