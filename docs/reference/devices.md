@@ -13,3 +13,6 @@ This document provides a reference for the abstract base classes (blueprints) th
 
 ## OCR Device
 ::: pymordial.core.blueprints.ocr_device.PymordialOCRDevice
+
+## Extract Strategy
+::: pymordial.core.blueprints.extract_strategy.PymordialExtractStrategy
