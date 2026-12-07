@@ -15,9 +15,10 @@ transitions are:
 
 Anything else raises `PymordialStateError` (which also subclasses
 `ValueError`, so existing `except ValueError` handlers keep working). This
-prevents scripts from interacting with an app before it is ready — and it
-applies to you: calling `open()` on an app that is already `READY` raises
-rather than silently restarting.
+prevents scripts from interacting with an app before it is ready. Calling
+`open()` on an app that is already `READY` re-validates readiness instead:
+it transitions back to `LOADING` and re-polls the ready element, so a script
+never assumes an app is ready without a fresh check.
 
 ## The lifecycle helpers
 
