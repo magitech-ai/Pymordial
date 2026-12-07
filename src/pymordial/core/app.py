@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from pymordial.core.controller import PymordialController
 from pymordial.core.state_machine import AppState, StateMachine
 from pymordial.ui.element import PymordialElement
+from pymordial.utils.config import get_config
 from pymordial.utils.exceptions import ScreenNotFoundError
 
 
@@ -153,8 +154,9 @@ class PymordialApp:
             return False
 
         deadline = time.monotonic() + timeout
+        max_tries = get_config()["app"]["ready_check_max_tries"]
         while True:
-            if controller.is_element_visible(self.ready_element, max_tries=1):
+            if controller.is_element_visible(self.ready_element, max_tries=max_tries):
                 self.app_state.transition_to(AppState.READY)
                 return True
             remaining = deadline - time.monotonic()

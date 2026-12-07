@@ -1,6 +1,6 @@
 """Tests for core abstract base classes and utilities."""
 
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -107,7 +107,28 @@ class TestPymordialApp:
         mock_controller.is_element_visible = MagicMock(return_value=True)
         assert app.open(mock_controller) is True
         assert app.app_state.current_state == AppState.READY
-        mock_controller.is_element_visible.assert_called_once_with(ready, max_tries=1)
+        mock_controller.is_element_visible.assert_called_once_with(ready, max_tries=3)
+
+    def test_open_uses_configured_ready_check_max_tries(self, mock_controller):
+        """open() uses ready_check_max_tries from config, not a hardcoded value."""
+        import pymordial.core.app as app_module
+
+        ready = PymordialElement(label="Main Menu")
+        app = PymordialApp(
+            app_name="TestApp", package_name="com.test.app", ready_element=ready
+        )
+        mock_controller.is_element_visible = MagicMock(return_value=True)
+
+        with patch.object(
+            app_module,
+            "get_config",
+            return_value={"app": {"ready_check_max_tries": 5}},
+        ):
+            assert app.open(mock_controller) is True
+            assert app.app_state.current_state == AppState.READY
+            mock_controller.is_element_visible.assert_called_once_with(
+                ready, max_tries=5
+            )
 
     def test_open_ready_timeout_stays_loading_and_retries(self, mock_controller):
         """A missing ready element leaves the app LOADING; the wait retries."""
