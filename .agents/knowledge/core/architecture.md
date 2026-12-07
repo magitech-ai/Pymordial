@@ -41,11 +41,10 @@ Uncontrolled scripts frequently fail by sending inputs before an application is 
 stateDiagram-v2
     [*] --> CLOSED
     CLOSED --> LOADING : open()
-    LOADING --> READY : Ready Element / Landmark Detected
-    READY --> INTERACTING : Dispatch Action
-    INTERACTING --> READY : Action Completed
+    LOADING --> READY : ready element detected
     READY --> CLOSED : close()
-    LOADING --> CLOSED : Launch Timeout
+    LOADING --> CLOSED : launch timeout
+    READY --> LOADING : re-validate readiness
 ```
 
 ### Lifecycle States
